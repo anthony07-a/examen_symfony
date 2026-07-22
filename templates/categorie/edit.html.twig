@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ categorie.nom }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4"><i class="bi bi-pencil-square"></i> Modifier : {{ categorie.nom }}</h1>
+    <div class="card"><div class="card-body">
+        {% include 'categorie/_form.html.twig' %}
+    </div></div>
+{% endblock %}

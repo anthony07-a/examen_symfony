@@ -1,0 +1,25 @@
+{{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_label(form.nom) }}
+        {{ form_widget(form.nom, {'attr': {'class': 'form-control' ~ (form.nom.vars.errors|length ? ' is-invalid' : '')}}) }}
+        <div class="invalid-feedback">{{ form_errors(form.nom) }}</div>
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.prenom) }}
+        {{ form_widget(form.prenom, {'attr': {'class': 'form-control' ~ (form.prenom.vars.errors|length ? ' is-invalid' : '')}}) }}
+        <div class="invalid-feedback">{{ form_errors(form.prenom) }}</div>
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.dateNaissance) }}
+        {{ form_widget(form.dateNaissance, {'attr': {'class': 'form-control' ~ (form.dateNaissance.vars.errors|length ? ' is-invalid' : '')}}) }}
+        <div class="invalid-feedback">{{ form_errors(form.dateNaissance) }}</div>
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.biographie) }}
+        {{ form_widget(form.biographie, {'attr': {'class': 'form-control' ~ (form.biographie.vars.errors|length ? ' is-invalid' : '')}}) }}
+        <div class="invalid-feedback">{{ form_errors(form.biographie) }}</div>
+    </div>
+
+    <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Enregistrer</button>
+    <a href="{{ path('auteur_index') }}" class="btn btn-secondary">Annuler</a>
+{{ form_end(form) }}

@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche : {{ q }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4"><i class="bi bi-search"></i> Résultats pour « {{ q }} »</h1>
+
+    <h3>Livres ({{ livres|length }})</h3>
+    {% if livres is empty %}
+        <p class="text-muted">Aucun livre trouvé.</p>
+    {% else %}
+        <ul class="list-group mb-4">
+            {% for livre in livres %}
+                <li class="list-group-item">
+                    <a href="{{ path('livre_show', {id: livre.id}) }}">{{ livre.titre }}</a>
+                    — {{ livre.auteur.nomComplet }} ({{ livre.categorie.nom }})
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h3>Auteurs ({{ auteurs|length }})</h3>
+    {% if auteurs is empty %}
+        <p class="text-muted">Aucun auteur trouvé.</p>
+    {% else %}
+        <ul class="list-group mb-4">
+            {% for auteur in auteurs %}
+                <li class="list-group-item">
+                    <a href="{{ path('auteur_show', {id: auteur.id}) }}">{{ auteur.nomComplet }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

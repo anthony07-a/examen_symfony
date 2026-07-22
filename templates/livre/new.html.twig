@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau livre{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4"><i class="bi bi-journal-plus"></i> Nouveau livre</h1>
+    <div class="card"><div class="card-body">
+        {% include 'livre/_form.html.twig' %}
+    </div></div>
+{% endblock %}

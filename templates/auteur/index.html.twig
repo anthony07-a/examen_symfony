@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Auteurs{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-person-lines-fill"></i> Auteurs</h1>
+        <a href="{{ path('auteur_new') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nouvel auteur</a>
+    </div>
+
+    <form class="row g-2 mb-4" method="get">
+        <div class="col-auto flex-grow-1">
+            <input type="text" name="q" class="form-control" placeholder="Rechercher un auteur (nom, prénom)…" value="{{ q }}">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-secondary">Rechercher</button>
+            {% if q %}<a href="{{ path('auteur_index') }}" class="btn btn-outline-danger">Effacer</a>{% endif %}
+        </div>
+    </form>
+
+    {% if auteurs is empty %}
+        <p class="text-muted">Aucun auteur trouvé.</p>
+    {% else %}
+        <table class="table table-striped table-hover bg-white">
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
+                <th>Nb livres</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for auteur in auteurs %}
+                <tr>
+                    <td>{{ auteur.nom }}</td>
+                    <td>{{ auteur.prenom }}</td>
+                    <td>{{ auteur.dateNaissance ? auteur.dateNaissance|date('d/m/Y') : '—' }}</td>
+                    <td><span class="badge bg-secondary">{{ auteur.livres|length }}</span></td>
+                    <td class="text-end">
+                        <a href="{{ path('auteur_show', {id: auteur.id}) }}" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                        <a href="{{ path('auteur_edit', {id: auteur.id}) }}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <form action="{{ path('auteur_delete', {id: auteur.id}) }}" method="post" class="d-inline" onsubmit="return confirm('Confirmer la suppression ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ auteur.id) }}">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

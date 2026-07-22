@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ categorie.nom }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-tag"></i> {{ categorie.nom }}</h1>
+        <div>
+            <a href="{{ path('categorie_edit', {id: categorie.id}) }}" class="btn btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
+            <a href="{{ path('categorie_index') }}" class="btn btn-secondary">Retour</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p>{{ categorie.description|default('Aucune description.')|nl2br }}</p>
+        </div>
+    </div>
+
+    <h3>Livres de cette catégorie ({{ categorie.livres|length }})</h3>
+    {% if categorie.livres is empty %}
+        <p class="text-muted">Aucun livre dans cette catégorie.</p>
+    {% else %}
+        <ul class="list-group">
+            {% for livre in categorie.livres %}
+                <li class="list-group-item">
+                    <a href="{{ path('livre_show', {id: livre.id}) }}">{{ livre.titre }}</a> — {{ livre.auteur.nomComplet }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

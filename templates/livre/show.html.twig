@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-book"></i> {{ livre.titre }}
+            {% if livre.disponible %}
+                <span class="badge bg-success">Disponible</span>
+            {% else %}
+                <span class="badge bg-secondary">Emprunté</span>
+            {% endif %}
+        </h1>
+        <div>
+            <a href="{{ path('livre_edit', {id: livre.id}) }}" class="btn btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
+            <a href="{{ path('livre_index') }}" class="btn btn-secondary">Retour</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p><strong>Auteur :</strong> <a href="{{ path('auteur_show', {id: livre.auteur.id}) }}">{{ livre.auteur.nomComplet }}</a></p>
+            <p><strong>Catégorie :</strong> <a href="{{ path('categorie_show', {id: livre.categorie.id}) }}">{{ livre.categorie.nom }}</a></p>
+            <p><strong>ISBN :</strong> <code>{{ livre.isbn }}</code></p>
+            <p><strong>Date de publication :</strong> {{ livre.datePublication ? livre.datePublication|date('d/m/Y') : 'Non renseignée' }}</p>
+            <p><strong>Résumé :</strong><br>{{ livre.resume|default('Non renseigné')|nl2br }}</p>
+        </div>
+    </div>
+
+    <h3>Historique des emprunts ({{ livre.emprunts|length }})</h3>
+    {% if livre.emprunts is empty %}
+        <p class="text-muted">Ce livre n'a jamais été emprunté.</p>
+    {% else %}
+        <ul class="list-group">
+            {% for emprunt in livre.emprunts %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ emprunt.nomEmprunteur }} — du {{ emprunt.dateEmprunt|date('d/m/Y') }} au {{ emprunt.dateRetourPrevue|date('d/m/Y') }}</span>
+                    {% if emprunt.rendu %}
+                        <span class="badge bg-success">Rendu le {{ emprunt.dateRetourEffective|date('d/m/Y') }}</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">En cours</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

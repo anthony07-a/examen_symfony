@@ -1,0 +1,36 @@
+{{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_label(form.livre) }}
+        {{ form_widget(form.livre, {'attr': {'class': 'form-select' ~ (form.livre.vars.errors|length ? ' is-invalid' : '')}}) }}
+        <div class="invalid-feedback">{{ form_errors(form.livre) }}</div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form_label(form.nomEmprunteur) }}
+            {{ form_widget(form.nomEmprunteur, {'attr': {'class': 'form-control' ~ (form.nomEmprunteur.vars.errors|length ? ' is-invalid' : '')}}) }}
+            <div class="invalid-feedback">{{ form_errors(form.nomEmprunteur) }}</div>
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form_label(form.emailEmprunteur) }}
+            {{ form_widget(form.emailEmprunteur, {'attr': {'class': 'form-control' ~ (form.emailEmprunteur.vars.errors|length ? ' is-invalid' : '')}}) }}
+            <div class="invalid-feedback">{{ form_errors(form.emailEmprunteur) }}</div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form_label(form.dateEmprunt) }}
+            {{ form_widget(form.dateEmprunt, {'attr': {'class': 'form-control' ~ (form.dateEmprunt.vars.errors|length ? ' is-invalid' : '')}}) }}
+            <div class="invalid-feedback">{{ form_errors(form.dateEmprunt) }}</div>
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form_label(form.dateRetourPrevue) }}
+            {{ form_widget(form.dateRetourPrevue, {'attr': {'class': 'form-control' ~ (form.dateRetourPrevue.vars.errors|length ? ' is-invalid' : '')}}) }}
+            <div class="invalid-feedback">{{ form_errors(form.dateRetourPrevue) }}</div>
+        </div>
+    </div>
+
+    <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Enregistrer</button>
+    <a href="{{ path('emprunt_index') }}" class="btn btn-secondary">Annuler</a>
+{{ form_end(form) }}

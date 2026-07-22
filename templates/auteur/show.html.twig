@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ auteur.nomComplet }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-person"></i> {{ auteur.nomComplet }}</h1>
+        <div>
+            <a href="{{ path('auteur_edit', {id: auteur.id}) }}" class="btn btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
+            <a href="{{ path('auteur_index') }}" class="btn btn-secondary">Retour</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p><strong>Date de naissance :</strong> {{ auteur.dateNaissance ? auteur.dateNaissance|date('d/m/Y') : 'Non renseignée' }}</p>
+            <p><strong>Biographie :</strong><br>{{ auteur.biographie|default('Non renseignée')|nl2br }}</p>
+        </div>
+    </div>
+
+    <h3>Livres de cet auteur ({{ auteur.livres|length }})</h3>
+    {% if auteur.livres is empty %}
+        <p class="text-muted">Aucun livre enregistré pour cet auteur.</p>
+    {% else %}
+        <ul class="list-group">
+            {% for livre in auteur.livres %}
+                <li class="list-group-item">
+                    <a href="{{ path('livre_show', {id: livre.id}) }}">{{ livre.titre }}</a>
+                    {% if livre.disponible %}
+                        <span class="badge bg-success float-end">Disponible</span>
+                    {% else %}
+                        <span class="badge bg-secondary float-end">Emprunté</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}
